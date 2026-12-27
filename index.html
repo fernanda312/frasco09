@@ -141,8 +141,8 @@ input,select,textarea{width:100%;border:1px solid #191713;background:#fffdf6;pad
 <div class="hbtns"><button id="accBtn" onclick="openAccount()">conta</button><button onclick="openBag()">encomenda</button></div></header>
 <div class="hero" id="inicio">
 <div class="slide on"><img src="img/hero.jpg" alt="Modelo com frasco de fragrância"></div>
-<div class="slide"><img src="img/hero2.jpg" alt="Frasco de fragrância em luz quente" loading="lazy"><video src="https://videos.pexels.com/video-files/7034150/7034150-hd_1920_1080_25fps.mp4" poster="img/hero2.jpg" autoplay muted loop playsinline preload="auto" aria-label="Vaporizador de fragrância em grande plano"></video></div>
-<div class="slide"><img src="img/ed.jpg" alt="Modelo a aplicar fragrância" loading="lazy"></div>
+<div class="slide"><img src="img/hero2.jpg" alt="Frasco de fragrância em luz quente" loading="eager"><video src="https://videos.pexels.com/video-files/7034150/7034150-hd_1920_1080_25fps.mp4" poster="img/hero2.jpg" autoplay muted loop playsinline preload="auto" aria-label="Vaporizador de fragrância em grande plano"></video></div>
+<div class="slide"><img src="img/ed.jpg" alt="Modelo a aplicar fragrância" loading="eager"></div>
 <div class="dots" id="dots"><b class="on"></b><b></b><b></b></div>
 </div>
 <div class="ticker"><div id="tick"></div></div>
@@ -162,12 +162,12 @@ input,select,textarea{width:100%;border:1px solid #191713;background:#fffdf6;pad
 <div class="filters" id="filters"></div>
 <input id="search" placeholder="procurar sândalo, vela, descoberta…" oninput="renderShop()">
 <div class="grid" id="grid"></div><div id="moreBox" style="text-align:center;margin-top:34px"></div></section>
-<section class="split" id="sobre"><div class="ph reveal"><img class="poster" src="img/lab.jpg" alt="Interior do laboratório de fragrâncias" loading="lazy"><video src="https://videos.pexels.com/video-files/8447664/8447664-hd_2048_1080_25fps.mp4" poster="img/lab.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Frasco de fragrância junto a rosa branca"></video></div>
+<section class="split" id="sobre"><div class="ph reveal"><img class="poster" src="img/lab.jpg" alt="Interior do laboratório de fragrâncias" loading="eager"><video src="https://videos.pexels.com/video-files/8447664/8447664-hd_2048_1080_25fps.mp4" poster="img/lab.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Frasco de fragrância junto a rosa branca"></video></div>
 <div class="reveal"><p class="eyebrow">o laboratório</p><h2>compomos à vista de quem entra</h2>
 <p>As fórmulas são pesadas, misturadas e deixadas a repousar na loja. O frasco é cheio e rotulado no momento da compra, com a data do lote.</p>
 <p>Av. Julius Nyerere, Maputo · segunda a sábado, 9h às 18h</p>
 <button class="linkbtn" onclick="openChat()">falar connosco</button></div></section>
-<section class="banner reveal"><img class="poster" src="img/sobre.jpg" alt="Prateleiras de frascos do laboratório" loading="lazy"><video src="https://videos.pexels.com/video-files/7815884/7815884-hd_1080_1920_25fps.mp4" poster="img/sobre.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Frasco de fragrância entre flores com névoa"></video>
+<section class="banner reveal"><img class="poster" src="img/sobre.jpg" alt="Prateleiras de frascos do laboratório" loading="eager"><video src="https://videos.pexels.com/video-files/7815884/7815884-hd_1080_1920_25fps.mp4" poster="img/sobre.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Frasco de fragrância entre flores com névoa"></video>
 <div class="in"><p class="eyebrow">descoberta</p><h2>comece pelo conjunto de amostras</h2>
 <p>Seis fórmulas em frascos pequenos, para usar durante uma semana antes de escolher o frasco grande.</p>
 <button class="btn" onclick="filterCat('Descoberta')">ver descoberta</button></div></section>
@@ -268,7 +268,7 @@ document.querySelectorAll("#dots b").forEach((s,i)=>s.classList.toggle("on",i===
 const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add("in")),{threshold:.1});
 document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
 $("catGrid").innerHTML=CATS.map(([n,img])=>`<a class="cat" href="#loja" onclick="filterCat('${n}')">
-<div class="ph"><img src="${img}" alt="${n}" loading="lazy"></div><span>${n}</span><small>ver mais</small></a>`).join("");
+<div class="ph"><img src="${img}" alt="${n}" loading="eager"></div><span>${n}</span><small>ver mais</small></a>`).join("");
 function renderFilters(){$("filters").innerHTML=["Todos","Fragrâncias","Casa","Corpo","Descoberta"].map(c=>
 `<button class="${filter===c?'on':''}" onclick="filterCat('${c}',false)">${c}</button>`).join("")}
 function filterCat(c,scroll=true){filter=c;showMore=false;renderFilters();renderShop();if(scroll)goShop()}
@@ -278,7 +278,7 @@ const all=PRODUCTS.filter(p=>(filter==="Todos"||p.cat===filter)&&(p.name+" "+p.c
 const list=(!showMore&&filter==="Todos"&&!q)?all.slice(0,12):all;
 $("moreBox").innerHTML=(!showMore&&filter==="Todos"&&!q&&all.length>12)?`<button class="btn" onclick="showMore=true;renderShop()">ver mais frascos (${all.length-12})</button>`:"";
 $("grid").innerHTML=list.length?list.map(p=>`<article class="card" onclick="openProduct(${p.id})">
-<div class="ph"><img src="${p.img}" alt="${p.name}" loading="lazy"></div>
+<div class="ph"><img src="${p.img}" alt="${p.name}" loading="eager"></div>
 <div class="tag"><h3>${p.name}</h3><small>${p.notes}</small><small>${p.size}</small><div class="price">${fmt(p.price)}</div></div></article>`).join("")
 :`<p>Sem frascos para esta procura.</p>`}
 renderFilters();renderShop();
