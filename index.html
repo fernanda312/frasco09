@@ -1,0 +1,470 @@
+<!doctype html><html lang="pt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FRASCO 09 — laboratório de fragrâncias</title><meta name="description" content="Fragrâncias compostas em pequenos lotes, velas e cuidado do corpo. Loja em Maputo.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
+body{font-family:"Courier Prime",Courier,monospace;color:#191713;background:#f1ece1;font-size:14px;line-height:1.6}
+a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer;background:none;border:0;color:inherit}
+img{display:block;width:100%;height:100%;object-fit:cover}
+h1,h2,h3{font-weight:700;line-height:1.25;text-transform:uppercase;letter-spacing:.02em}
+.sans{font-family:Inter,Helvetica,Arial,sans-serif;font-weight:300}
+.bar{background:#191713;color:#f1ece1;text-align:center;font-size:11px;letter-spacing:.14em;text-transform:uppercase;padding:7px 12px}
+header{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:13px 18px;background:#f1ece1;border-bottom:1px solid #191713}
+.logo{font-size:17px;font-weight:700;letter-spacing:.3em;padding-left:.3em;text-align:center}
+.logo small{display:block;font-size:9px;font-weight:400;letter-spacing:.34em;margin-top:1px}
+.hbtns{display:flex;gap:14px;font-size:11px;text-transform:uppercase;letter-spacing:.08em}
+.hbtns button{font-size:11px;text-transform:uppercase;letter-spacing:.08em;padding:4px 2px}
+.menubtn{font-size:17px;line-height:1;padding:4px 2px}
+.hero{height:calc(100svh - 96px);min-height:520px;position:relative;overflow:hidden;background:#2a2118}
+.hero .slide{position:absolute;inset:0;opacity:0;transition:opacity 1.5s ease}
+.hero .slide.on{opacity:1}
+.hero .slide img{object-position:center 22%;animation:kb 10s ease-in-out infinite alternate}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.05)}}
+.dots{position:absolute;z-index:3;left:50%;bottom:18px;transform:translateX(-50%);display:flex;gap:6px}
+.dots b{width:22px;height:2px;background:rgba(255,255,255,.5)}.dots b.on{background:#fff}
+.ticker{border-bottom:1px solid #191713;overflow:hidden;white-space:nowrap;padding:9px 0;background:#e9e2d2}
+.ticker div{display:inline-block;animation:tick 30s linear infinite;font-size:11px;letter-spacing:.18em;text-transform:uppercase}
+@keyframes tick{to{transform:translateX(-50%)}}
+section{padding:52px 20px;max-width:1120px;margin:auto}
+.eyebrow{font-size:11px;letter-spacing:.2em;text-transform:uppercase;margin-bottom:10px}
+.label{border:1px solid #191713;padding:26px 22px;background:#f6f2e8;max-width:620px}
+.label h2{font-size:21px;margin-bottom:12px}
+.label p{font-size:13px}
+.label .rowline{display:flex;justify-content:space-between;border-top:1px solid #c9c0aa;padding:8px 0;font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+.btn{display:inline-block;border:1px solid #191713;padding:9px 22px;background:#191713;color:#f1ece1;font-size:12px;letter-spacing:.14em;text-transform:uppercase;transition:.25s}
+.btn:hover{background:#3a332a}.btn.ghost{background:transparent;color:#191713}.btn.ghost:hover{background:#e9e2d2}
+.linkbtn{font-size:12px;letter-spacing:.12em;text-transform:uppercase;border-bottom:1px solid #191713;padding-bottom:2px}
+.cats h2,.shop h2{font-size:22px;margin-bottom:20px}
+.catgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cat{cursor:pointer}
+.cat .ph{aspect-ratio:4/5;overflow:hidden;background:#e3dac7}
+.cat .ph img{transition:transform 1s}.cat:hover .ph img{transform:scale(1.04)}
+.cat span{display:block;margin-top:9px;font-size:12px;text-transform:uppercase;letter-spacing:.12em}
+.cat small{font-size:11px;color:#6f675a;text-transform:uppercase;letter-spacing:.08em}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.filters button{border:1px solid #191713;padding:7px 15px;font-size:11px;text-transform:uppercase;letter-spacing:.1em;background:transparent}
+.filters button.on{background:#191713;color:#f1ece1}
+#search{width:100%;border:0;border-bottom:1px solid #191713;padding:10px 2px;font:inherit;margin-bottom:26px;background:transparent;outline:none}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:30px 12px}
+.card{cursor:pointer}
+.card .ph{aspect-ratio:4/5;overflow:hidden;background:#e9e2d2}
+.card .ph img{transition:transform .8s}.card:hover .ph img{transform:scale(1.04)}
+.card .tag{border:1px solid #191713;border-top:0;padding:10px 12px;background:#f6f2e8}
+.card h3{font-size:13px}
+.card small{font-size:11px;color:#6f675a;display:block;text-transform:uppercase;letter-spacing:.05em}
+.card .price{font-size:13px;font-weight:700;margin-top:4px}
+.split{display:grid;gap:26px;align-items:center}
+.split .ph{aspect-ratio:4/3;overflow:hidden}
+.split h2{font-size:22px;margin-bottom:12px}
+.split p{font-size:13px;margin-bottom:12px;max-width:480px}
+.banner{position:relative;min-height:440px;overflow:hidden;color:#f6f2e8;max-width:none;padding:0}
+.banner img{position:absolute;inset:0}
+.banner .in{position:absolute;left:20px;bottom:24px;right:20px;background:rgba(25,23,19,.82);border:1px solid #f6f2e8;padding:20px;max-width:440px}
+.banner h2{font-size:20px;margin-bottom:8px}.banner p{font-size:13px;margin-bottom:14px}
+.banner .btn{background:#f6f2e8;color:#191713;border-color:#f6f2e8}
+.services{border-top:1px solid #191713}
+.serv{display:flex;justify-content:space-between;gap:20px;padding:16px 0;border-bottom:1px solid #c9c0aa}
+.serv b{font-size:13px;text-transform:uppercase;letter-spacing:.06em}.serv p{font-size:12px;color:#57503f;text-align:right;max-width:420px}
+footer{padding:46px 20px 30px;border-top:1px solid #191713;background:#e9e2d2}
+footer .wrap{max-width:1120px;margin:auto;display:grid;gap:28px}
+footer h4{font-size:11px;letter-spacing:.18em;text-transform:uppercase;margin-bottom:12px}
+footer a{display:block;padding:3px 0;font-size:13px;color:#3a352b}
+.flogo{font-size:19px;font-weight:700;letter-spacing:.3em}
+.copy{max-width:1120px;margin:32px auto 0;padding-top:16px;border-top:1px solid #c9c0aa;font-size:11px;text-transform:uppercase;letter-spacing:.08em;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.scrim{position:fixed;inset:0;background:rgba(25,23,19,.5);z-index:80;opacity:0;pointer-events:none;transition:.3s}
+.scrim.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;left:0;bottom:0;width:min(86vw,340px);background:#f1ece1;z-index:90;transform:translateX(-105%);transition:.4s cubic-bezier(.7,0,.2,1);padding:22px;overflow:auto;border-right:1px solid #191713}
+.drawer.on{transform:none}
+.drawer .x,.sheet .x{float:right;font-size:22px;line-height:1;padding:2px 6px}
+.drawer nav{display:grid;margin:24px 0}
+.drawer nav button{text-align:left;padding:13px 2px;border-bottom:1px solid #d8cfb8;font-size:14px;text-transform:uppercase;letter-spacing:.08em}
+.drawer small{font-size:12px;color:#6f675a}
+.sheet{position:fixed;left:0;right:0;bottom:0;max-height:92svh;overflow:auto;background:#f6f2e8;z-index:95;border-top:1px solid #191713;padding:24px 20px 34px;transform:translateY(105%);transition:.45s cubic-bezier(.7,0,.2,1)}
+.sheet.on{transform:none}
+.sheet h2{font-size:20px;margin-bottom:8px}.sheet .sub{color:#57503f;margin-bottom:18px;font-size:13px}
+label{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#6f675a;margin:14px 0 6px}
+input,select,textarea{width:100%;border:1px solid #191713;background:#fffdf6;padding:11px 13px;font:inherit}
+.row{display:flex;gap:10px}.row>*{flex:1}.mt{margin-top:18px}.full{width:100%}
+.pdetail{display:grid;gap:22px}
+.pdetail .ph{aspect-ratio:4/5;overflow:hidden;background:#e9e2d2}
+.pdetail .price{font-size:17px;font-weight:700}
+.specs{margin:16px 0;border-top:1px solid #c9c0aa}
+.specs div{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px solid #c9c0aa;font-size:13px}
+.specs span{color:#6f675a;text-transform:uppercase;font-size:11px;letter-spacing:.08em}.specs b{font-weight:400;text-align:right}
+.line{display:flex;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid #d8cfb8}
+.line img{width:56px;height:70px}
+.line b{font-size:13px;text-transform:uppercase}.line small{color:#6f675a}
+.line .rm{margin-left:auto;font-size:18px}
+.total{display:flex;justify-content:space-between;font-size:16px;padding:16px 0 4px;font-weight:700}
+.pay{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pay button{border:1px solid #191713;padding:14px;font-weight:700;background:#fffdf6}
+.pay button.on{background:#191713;color:#f1ece1}
+.msg{border:1px solid #191713;background:#f1ece1;padding:13px 15px;margin-top:16px;font-size:13px;display:none}
+.msg.on{display:block}
+.order{border:1px solid #c9c0aa;padding:14px;margin-bottom:10px;font-size:13px;background:#fffdf6}
+.chatbox{height:230px;overflow:auto;display:grid;gap:9px;align-content:start;margin-bottom:12px}
+.bubble{max-width:82%;padding:10px 14px;border:1px solid #c9c0aa;background:#fffdf6;font-size:13px}
+.bubble.me{justify-self:end;background:#191713;color:#f1ece1;border-color:#191713}
+.reveal{opacity:0;transform:translateY(24px);transition:.9s ease}.reveal.in{opacity:1;transform:none}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,80px);background:#191713;color:#f1ece1;padding:12px 20px;z-index:120;transition:.4s;font-size:13px;max-width:92vw;text-align:center}
+.toast.on{transform:translate(-50%,0)}
+@media(min-width:760px){.grid{grid-template-columns:repeat(4,1fr);gap:40px 16px}.catgrid{grid-template-columns:repeat(4,1fr)}
+.split{grid-template-columns:1fr 1fr}footer .wrap{grid-template-columns:1.4fr 1fr 1fr 1fr}section{padding:72px 32px}header{padding:15px 32px}
+.sheet{left:50%;right:auto;bottom:auto;top:50%;transform:translate(-50%,-42%);opacity:0;pointer-events:none;width:min(880px,94vw);border:1px solid #191713;max-height:90svh}
+.sheet.on{transform:translate(-50%,-50%);opacity:1;pointer-events:auto}.pdetail{grid-template-columns:1fr 1fr}}
+
+/* vídeos + movimento rápido — só acrescentos, organização intacta */
+.hero .slide video,.split .ph video,.banner video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:opacity .7s ease}
+.hero .slide video.playing,.split .ph video.playing,.banner video.playing{opacity:1}
+.split .ph{position:relative}.split .ph img.poster,.banner img.poster{transition:opacity .7s ease}
+.split .ph.video-on img.poster,.banner.video-on img.poster{opacity:0}
+.reveal{opacity:0;transform:translateY(30px) scale(.988);filter:blur(3px);transition:opacity .55s cubic-bezier(.16,1,.3,1),transform .55s cubic-bezier(.16,1,.3,1),filter .5s ease}
+.reveal.in{opacity:1;transform:none;filter:none}
+.card,.cat{animation:cardIn .5s cubic-bezier(.16,1,.3,1) both;transition:transform .3s cubic-bezier(.16,1,.3,1)}
+.card:hover,.cat:hover{transform:translateY(-4px)}
+@keyframes cardIn{from{opacity:0;transform:translateY(22px) scale(.985)}to{opacity:1;transform:none}}
+.card .ph img,.cat .ph img{transition:transform .65s cubic-bezier(.16,1,.3,1)}
+.btn{position:relative;overflow:hidden;transition:all .28s cubic-bezier(.16,1,.3,1)}
+.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,248,230,.4) 50%,transparent 65%);transform:translateX(-120%);transition:transform .5s ease;pointer-events:none}
+.btn:hover::after,.btn:active::after{transform:translateX(120%)}
+.filters button{transition:all .22s cubic-bezier(.16,1,.3,1)}
+.drawer{transition:transform .32s cubic-bezier(.16,1,.3,1)}
+.sheet{transition:transform .35s cubic-bezier(.16,1,.3,1),opacity .3s ease}
+.ticker div{animation-duration:20s}
+.label{transition:transform .4s cubic-bezier(.16,1,.3,1),box-shadow .4s ease}
+.label:hover{transform:translateY(-3px);box-shadow:0 18px 40px rgba(25,23,19,.12)}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style></head><body>
+<div class="bar">entregas em Maputo e Matola · encomendas confirmadas por telefone</div>
+<header><button class="menubtn" onclick="openDrawer()" aria-label="Menu">☰</button>
+<a class="logo" href="#inicio">FRASCO 09<small>laboratório de fragrâncias</small></a>
+<div class="hbtns"><button id="accBtn" onclick="openAccount()">conta</button><button onclick="openBag()">encomenda</button></div></header>
+<div class="hero" id="inicio">
+<div class="slide on"><img src="img/hero.jpg" alt="Modelo com frasco de fragrância"></div>
+<div class="slide"><img src="img/hero2.jpg" alt="Frasco de fragrância em luz quente" loading="lazy"><video src="https://videos.pexels.com/video-files/7034150/7034150-hd_1920_1080_25fps.mp4" poster="img/hero2.jpg" autoplay muted loop playsinline preload="auto" aria-label="Vaporizador de fragrância em grande plano"></video></div>
+<div class="slide"><img src="img/ed.jpg" alt="Modelo a aplicar fragrância" loading="lazy"></div>
+<div class="dots" id="dots"><b class="on"></b><b></b><b></b></div>
+</div>
+<div class="ticker"><div id="tick"></div></div>
+<section class="reveal"><div class="label">
+<p class="eyebrow">composto em Maputo</p>
+<h2>feito em pequenos lotes, rotulado à mão</h2>
+<p>Cada frasco sai do laboratório com o nome da fórmula, a data e o número do lote. Sem pressa e sem excesso.</p>
+<div class="mt">
+<div class="rowline"><span>composto</span><b>Maputo</b></div>
+<div class="rowline"><span>lote</span><b>nº 09</b></div>
+<div class="rowline"><span>para</span><b>quem usa todos os dias</b></div>
+</div>
+<p class="mt"><button class="btn" onclick="goShop()">ver a coleção</button></p>
+</div></section>
+<section class="cats reveal"><h2>coleções</h2><div class="catgrid" id="catGrid"></div></section>
+<section class="shop" id="loja"><h2 class="reveal">coleção completa</h2>
+<div class="filters" id="filters"></div>
+<input id="search" placeholder="procurar sândalo, vela, descoberta…" oninput="renderShop()">
+<div class="grid" id="grid"></div><div id="moreBox" style="text-align:center;margin-top:34px"></div></section>
+<section class="split" id="sobre"><div class="ph reveal"><img class="poster" src="img/lab.jpg" alt="Interior do laboratório de fragrâncias" loading="lazy"><video src="https://videos.pexels.com/video-files/8447664/8447664-hd_2048_1080_25fps.mp4" poster="img/lab.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Frasco de fragrância junto a rosa branca"></video></div>
+<div class="reveal"><p class="eyebrow">o laboratório</p><h2>compomos à vista de quem entra</h2>
+<p>As fórmulas são pesadas, misturadas e deixadas a repousar na loja. O frasco é cheio e rotulado no momento da compra, com a data do lote.</p>
+<p>Av. Julius Nyerere, Maputo · segunda a sábado, 9h às 18h</p>
+<button class="linkbtn" onclick="openChat()">falar connosco</button></div></section>
+<section class="banner reveal"><img class="poster" src="img/sobre.jpg" alt="Prateleiras de frascos do laboratório" loading="lazy"><video src="https://videos.pexels.com/video-files/7815884/7815884-hd_1080_1920_25fps.mp4" poster="img/sobre.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Frasco de fragrância entre flores com névoa"></video>
+<div class="in"><p class="eyebrow">descoberta</p><h2>comece pelo conjunto de amostras</h2>
+<p>Seis fórmulas em frascos pequenos, para usar durante uma semana antes de escolher o frasco grande.</p>
+<button class="btn" onclick="filterCat('Descoberta')">ver descoberta</button></div></section>
+<section><div class="services">
+<div class="serv reveal"><b>rotulado à mão</b><p>nome, data e lote escritos em cada frasco</p></div>
+<div class="serv reveal"><b>troca em 14 dias</b><p>frasco fechado, com o recibo da loja</p></div>
+<div class="serv reveal"><b>entrega cuidada</b><p>Maputo e Matola em 1 a 2 dias úteis</p></div>
+</div></section>
+<footer><div class="wrap">
+<div><div class="flogo">FRASCO 09</div><p style="margin-top:12px;font-size:13px;color:#3a352b">laboratório de fragrâncias.<br>Av. Julius Nyerere, Maputo<br>loja@frasco09.co.mz</p></div>
+<div><h4>comprar</h4><a href="#loja" onclick="filterCat('Fragrâncias')">fragrâncias</a><a href="#loja" onclick="filterCat('Casa')">casa</a><a href="#loja" onclick="filterCat('Corpo')">corpo</a><a href="#loja" onclick="filterCat('Descoberta')">descoberta</a></div>
+<div><h4>ajuda</h4><a href="#sobre">sobre nós</a><a href="#" onclick="openChat();return false">contacto</a><a href="#" onclick="openAccount();return false">a minha conta</a><a href="#" onclick="openBag();return false">a minha encomenda</a></div>
+<div><h4>informação</h4><a href="#" onclick="info('privacidade');return false">privacidade</a><a href="#" onclick="info('termos');return false">termos e trocas</a><a href="#" onclick="info('entrega');return false">entregas</a></div>
+</div><div class="copy"><span>© 2026 FRASCO 09</span><span>Maputo, Moçambique</span></div></footer>
+<div class="scrim" id="scrim" onclick="closeAll()"></div>
+<aside class="drawer" id="drawer"><button class="x" onclick="closeAll()">×</button>
+<div class="flogo">FRASCO 09</div>
+<nav>
+<button onclick="navTo('#inicio')">início</button><button onclick="navTo('#loja')">loja</button>
+<button onclick="filterCat('Fragrâncias');closeAll()">fragrâncias</button><button onclick="filterCat('Casa');closeAll()">casa</button>
+<button onclick="filterCat('Corpo');closeAll()">corpo</button><button onclick="filterCat('Descoberta');closeAll()">descoberta</button>
+<button onclick="navTo('#sobre')">sobre</button><button onclick="closeAll();openAccount()">conta</button>
+<button onclick="closeAll();openBag()">encomenda</button><button onclick="closeAll();openChat()">contacto</button>
+</nav><small>Av. Julius Nyerere, Maputo<br>segunda a sábado, 9h–18h</small></aside>
+<div class="sheet" id="productSheet"><button class="x" onclick="closeAll()">×</button><div id="productBody"></div></div>
+<div class="sheet" id="bagSheet"><button class="x" onclick="closeAll()">×</button><h2>confirmar a encomenda</h2><p class="sub">Confirme os frascos e finalize. O pagamento é confirmado no telemóvel.</p>
+<div id="bagBody"></div><div id="checkoutBox"></div></div>
+<div class="sheet" id="accountSheet"><button class="x" onclick="closeAll()">×</button><div id="accountBody"></div></div>
+<div class="sheet" id="contactSheet"><button class="x" onclick="closeAll()">×</button><h2>falar connosco</h2>
+<p class="sub">Av. Julius Nyerere, Maputo · segunda a sábado, 9h–18h · loja@frasco09.co.mz</p>
+<div class="chatbox" id="chatBox"><div class="bubble">Olá, bem-vinda ao FRASCO 09. Como podemos ajudar?</div></div>
+<div class="row"><input id="chatIn" placeholder="Escreva a sua mensagem" onkeydown="if(event.key==='Enter')sendChat()"><button class="btn" style="flex:0 0 auto" onclick="sendChat()">enviar</button></div></div>
+<div class="sheet" id="infoSheet"><button class="x" onclick="closeAll()">×</button><div id="infoBody"></div></div>
+<div class="sheet" id="adminSheet"><button class="x" onclick="closeAll()">×</button><div id="adminBody"></div></div>
+<div class="toast" id="toast"></div>
+<script src="supabase.js"></script>
+<script src="img-1.js"></script>
+<script src="img-2.js"></script>
+<script src="img-3.js"></script>
+<script src="img-4.js"></script>
+<script src="img-5.js"></script>
+<script src="img-6.js"></script>
+<script src="img-7.js"></script>
+<script src="img-8.js"></script>
+<script src="img-9.js"></script>
+<script src="img-10.js"></script>
+<script src="img-11.js"></script>
+<script src="img-12.js"></script>
+<script src="img-13.js"></script>
+<script src="img-14.js"></script>
+<script src="img-15.js"></script>
+<script src="img-16.js"></script>
+<script src="img-17.js"></script>
+<script src="img-18.js"></script>
+<script src="img-19.js"></script>
+<script src="img-20.js"></script>
+<script src="img-21.js"></script>
+<script src="img-swap.js"></script>
+<script>
+const PRODUCTS=[
+{id:1,name:"Sândalo 09",cat:"Fragrâncias",price:2450,img:"img/f-sandalo.jpg",notes:"sândalo · cardamomo · couro claro",size:"50 ml",desc:"Madeira quente e limpa, para usar todos os dias. Composta e rotulada na loja."},
+{id:2,name:"Âmbar 14",cat:"Fragrâncias",price:2690,img:"img/f-ambar.jpg",notes:"âmbar · baunilha · benjoim",size:"50 ml",desc:"Âmbar suave com baunilha seca. Fica perto da pele."},
+{id:3,name:"Couro 21",cat:"Fragrâncias",price:2890,img:"img/f-couro.jpg",notes:"couro · íris · almíscar",size:"50 ml",desc:"Couro claro com íris em pó. Seco, direto, sem doçura."},
+{id:4,name:"Vetiver 07",cat:"Fragrâncias",price:2350,img:"img/f-vetiver.jpg",notes:"vetiver · toranja · salvia",size:"50 ml",desc:"Verde e fresco, com vetiver terroso no fundo."},
+{id:5,name:"Figo 33",cat:"Fragrâncias",price:2550,img:"img/f-figo.jpg",notes:"figo · folha verde · cedro",size:"50 ml",desc:"Figo verde com madeira clara. Leve para o calor de Maputo."},
+{id:6,name:"Vela Sândalo 09",cat:"Casa",price:1450,img:"img/c-vela1.jpg",notes:"sândalo · cera vegetal",size:"245 g",desc:"A fórmula Sândalo 09 em vela. Queima lenta, cerca de 50 horas."},
+{id:7,name:"Velas do Laboratório",cat:"Casa",price:1790,img:"img/c-vela2.jpg",notes:"três fórmulas · cera vegetal",size:"3 × 70 g",desc:"Três velas pequenas das fórmulas da casa, em caixa de cartão."},
+{id:8,name:"Vela Âmbar 14",cat:"Casa",price:1550,img:"img/c-vela3.jpg",notes:"âmbar · baunilha · cera vegetal",size:"245 g",desc:"Âmbar quente para a sala, com pavio de algodão."},
+{id:9,name:"Pomada de Mãos",cat:"Corpo",price:850,img:"img/b-pomada.jpg",notes:"karité · manjericão",size:"55 ml",desc:"Pomada densa para mãos secas, sem perfume forte."},
+{id:10,name:"Creme de Corpo",cat:"Corpo",price:1150,img:"img/b-creme.jpg",notes:"sândalo · karité",size:"2 × 55 ml",desc:"Dois tubos de creme com a fórmula Sândalo 09."},
+{id:11,name:"Conjunto Descoberta",cat:"Descoberta",price:1250,img:"img/d-descoberta1.jpg",notes:"seis fórmulas da casa",size:"6 × 2 ml",desc:"Seis amostras para usar durante uma semana e escolher com calma."},
+{id:12,name:"Descoberta Clássica",cat:"Descoberta",price:1450,img:"img/d-descoberta2.jpg",notes:"cinco fórmulas clássicas",size:"5 × 2 ml",desc:"As cinco fórmulas mais pedidas, em frascos de vidro com caixa."},
+{id:13,name:"Noite 09",cat:"Fragrâncias",price:2950,img:"img/hero.jpg",notes:"almíscar · jasmim · madeira escura",size:"50 ml",desc:"Fragrância de noite, quente e próxima da pele. Lote pequeno, rotulado à mão."},
+{id:14,name:"Pele 18",cat:"Fragrâncias",price:2750,img:"img/ed.jpg",notes:"flor de laranjeira · almíscar limpo",size:"50 ml",desc:"Floral limpo para todos os dias, com fundo suave de almíscar."},
+{id:15,name:"Assinatura 09",cat:"Fragrâncias",price:2850,img:"img/cat-fragrancias.jpg",notes:"sândalo · especiarias · couro claro",size:"50 ml",desc:"A fórmula assinatura do laboratório, composta e cheia na loja."},
+{id:16,name:"Luz Quente 27",cat:"Fragrâncias",price:2650,img:"img/hero2.jpg",notes:"âmbar · cedro · baunilha seca",size:"50 ml",desc:"Âmbar luminoso com cedro, para o fim do dia."},
+{id:17,name:"Vela do Laboratório",cat:"Casa",price:1350,img:"img/cat-casa.jpg",notes:"madeira · cera vegetal",size:"200 g",desc:"Vela de cera vegetal em copo de vidro, com caixa do laboratório."},
+{id:18,name:"Duo de Corpo",cat:"Corpo",price:1650,img:"img/cat-corpo.jpg",notes:"karité · sândalo",size:"2 × 55 ml",desc:"Dois tubos de creme de corpo em caixa, para casa e para a mala."},
+{id:19,name:"Descoberta do Laboratório",cat:"Descoberta",price:1550,img:"img/cat-descoberta.jpg",notes:"oito fórmulas da casa",size:"8 × 2 ml",desc:"Oito amostras em caixa do laboratório, para escolher com calma."},
+{id:20,name:"Arquivo de Fórmulas",cat:"Descoberta",price:3450,img:"img/sobre.jpg",notes:"coleção completa em miniatura",size:"12 × 2 ml",desc:"Doze fórmulas do arquivo da casa em frascos pequenos numerados."}
+];
+const CATS=[["Fragrâncias","img/cat-fragrancias.jpg"],["Casa","img/cat-casa.jpg"],["Corpo","img/cat-corpo.jpg"],["Descoberta","img/cat-descoberta.jpg"]];
+const fmt=n=>n.toLocaleString("pt-PT")+" MT";
+const $=id=>document.getElementById(id);
+let filter="Todos",payMethod="M-Pesa",pendingCheckout=false;
+const store={get(k,d){try{return JSON.parse(localStorage.getItem("f09_"+k))??d}catch(e){return d}},set(k,v){localStorage.setItem("f09_"+k,JSON.stringify(v))}};
+let bag=store.get("bag",[]),user=store.get("sessao",null);
+let showMore=false,pendingChat=false,remoteOrders=null;
+const esc=t=>String(t??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+bag=bag.filter(b=>PRODUCTS.some(p=>p.id===b.id)&&b.qty>0);
+if(sbLogado())user={name:localStorage.getItem("frasco09_name")||(localStorage.getItem("frasco09_email")||"").split("@")[0],email:localStorage.getItem("frasco09_email")||""};
+function unitPrice(p,size){return "frasco09"==="frasco09"&&size==="100 ml"?Math.round(p.price*1.6/10)*10:p.price}
+function linePrice(b){const p=PRODUCTS.find(x=>x.id===b.id);return (b.price||unitPrice(p,b.size))*b.qty}
+
+$("tick").textContent=("composto em Maputo — lote nº 09 — rotulado à mão — pequenos lotes — ".repeat(4));
+let hi=0;setInterval(()=>{hi=(hi+1)%3;document.querySelectorAll(".hero .slide").forEach((s,i)=>s.classList.toggle("on",i===hi));
+document.querySelectorAll("#dots b").forEach((s,i)=>s.classList.toggle("on",i===hi))},5200);
+const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add("in")),{threshold:.1});
+document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+$("catGrid").innerHTML=CATS.map(([n,img])=>`<a class="cat" href="#loja" onclick="filterCat('${n}')">
+<div class="ph"><img src="${img}" alt="${n}" loading="lazy"></div><span>${n}</span><small>ver mais</small></a>`).join("");
+function renderFilters(){$("filters").innerHTML=["Todos","Fragrâncias","Casa","Corpo","Descoberta"].map(c=>
+`<button class="${filter===c?'on':''}" onclick="filterCat('${c}',false)">${c}</button>`).join("")}
+function filterCat(c,scroll=true){filter=c;showMore=false;renderFilters();renderShop();if(scroll)goShop()}
+function goShop(){$("loja").scrollIntoView({behavior:"smooth"})}
+function renderShop(){const q=($("search").value||"").toLowerCase();
+const all=PRODUCTS.filter(p=>(filter==="Todos"||p.cat===filter)&&(p.name+" "+p.cat+" "+p.notes+" "+p.desc).toLowerCase().includes(q));
+const list=(!showMore&&filter==="Todos"&&!q)?all.slice(0,12):all;
+$("moreBox").innerHTML=(!showMore&&filter==="Todos"&&!q&&all.length>12)?`<button class="btn" onclick="showMore=true;renderShop()">ver mais frascos (${all.length-12})</button>`:"";
+$("grid").innerHTML=list.length?list.map(p=>`<article class="card" onclick="openProduct(${p.id})">
+<div class="ph"><img src="${p.img}" alt="${p.name}" loading="lazy"></div>
+<div class="tag"><h3>${p.name}</h3><small>${p.notes}</small><small>${p.size}</small><div class="price">${fmt(p.price)}</div></div></article>`).join("")
+:`<p>Sem frascos para esta procura.</p>`}
+renderFilters();renderShop();
+function openProduct(id){const p=PRODUCTS.find(x=>x.id===id);
+$("productBody").innerHTML=`<div class="pdetail"><div class="ph"><img src="${p.img}" alt="${p.name}"></div><div>
+<p class="eyebrow">${p.cat}</p><h2>${p.name}</h2><div class="price" id="pPrice">${fmt(p.price)}</div>
+<p class="mt">${p.desc}</p>
+<label>Tamanho</label><select id="psize" onchange="document.getElementById('pPrice').textContent=fmt(unitPrice(PRODUCTS.find(x=>x.id===${p.id}),this.value))">${(p.cat==="Fragrâncias"?[p.size,"100 ml"]:[p.size]).map(o=>`<option>${o}</option>`).join("")}</select>
+<label>Quantidade</label><select id="pqty"><option>1</option><option>2</option><option>3</option></select>
+<div class="specs"><div><span>Notas</span><b>${p.notes}</b></div><div><span>Composto</span><b>Maputo, lote nº 09</b></div>
+<div><span>Troca</span><b>14 dias, frasco fechado</b></div><div><span>Entrega</span><b>1 a 2 dias úteis</b></div></div>
+<button class="btn full" onclick="addBag(${p.id})">adicionar à encomenda</button></div></div>`;
+openSheet("productSheet")}
+function addBag(id){const size=$("psize").value,qty=+$("pqty").value;
+const p=PRODUCTS.find(x=>x.id===id),price=unitPrice(p,size);const ex=bag.find(b=>b.id===id&&b.size===size);ex?ex.qty+=qty:bag.push({id,size,qty,price});
+store.set("bag",bag);closeAll();toast("Frasco adicionado à encomenda.");setTimeout(openBag,350)}
+function bagTotal(){return bag.reduce((s,b)=>s+linePrice(b),0)}
+function openBag(){renderBag();openSheet("bagSheet")}
+function renderBag(){
+$("bagBody").innerHTML=bag.length?bag.map((b,i)=>{const p=PRODUCTS.find(x=>x.id===b.id);return `<div class="line">
+<img src="${p.img}" alt="${p.name}"><div><b>${p.name}</b><br><small>${b.size} · ${b.qty} × ${fmt(b.price||unitPrice(p,b.size))}</small></div>
+<strong>${fmt(linePrice(b))}</strong><button class="rm" onclick="rmBag(${i})" aria-label="Retirar">×</button></div>`}).join("")
++`<div class="total"><span>Total</span><strong>${fmt(bagTotal())}</strong></div>`:`<p>Ainda não escolheu frascos.</p><p class="mt"><button class="btn" onclick="closeAll();goShop()">ver a coleção</button></p>`;
+$("checkoutBox").innerHTML=bag.length?`
+<label>Nome completo</label><input id="coName" value="${user?esc(user.name):""}" placeholder="O seu nome">
+<label>Telefone para pagamento</label><input id="coPhone" inputmode="tel" placeholder="84 / 85 / 86 / 87 …">
+<label>Entrega</label><select id="coDel"><option>Levantar na loja — Maputo</option><option>Entrega em Maputo</option><option>Entrega na Matola</option></select>
+<label>Pagamento</label><div class="pay">
+<button class="${payMethod==="M-Pesa"?"on":""}" onclick="payMethod='M-Pesa';renderBag()">M-Pesa</button>
+<button class="${payMethod==="e-Mola"?"on":""}" onclick="payMethod='e-Mola';renderBag()">e-Mola</button></div>
+<button class="btn full mt" id="coBtn" onclick="checkout()">confirmar encomenda · ${fmt(bagTotal())}</button>
+<p style="font-size:12px;color:inherit;opacity:.75;margin-top:10px">Pagamento pendente de confirmação por M-Pesa ou e-Mola. Nada é cobrado antes da confirmação.</p>`:""}
+function rmBag(i){bag.splice(i,1);store.set("bag",bag);renderBag()}
+async function checkout(){
+if(!user){pendingCheckout=true;toast("Inicie sessão para concluir a encomenda.");openAccount();return}
+const name=$("coName").value.trim();let phone=$("coPhone").value.replace(/\D/g,"");if(phone.startsWith("258"))phone=phone.slice(3);
+if(name.length<2)return toast("Escreva o seu nome.");
+if(!/^8\d{8}$/.test(phone))return toast("Escreva um número válido de 9 dígitos (84, 85, 86 ou 87).");
+if(!bag.length)return toast("Ainda não escolheu frascos.");
+const btn=$("coBtn");if(btn){btn.disabled=true;btn.textContent="A registar…";}
+const items=bag.map(b=>{const p=PRODUCTS.find(x=>x.id===b.id);return{id:p.id,name:p.name,size:b.size,qty:b.qty,price:b.price||unitPrice(p,b.size)}});
+const order={ref:sbNum("F09"),date:new Date().toLocaleString("pt-PT"),name,phone,email:user.email,del:$("coDel").value,pay:payMethod,total:bagTotal(),status:"A aguardar confirmação de pagamento",items,synced:false};
+if(sbLogado()){try{await sbSaveOrder(order.ref,items,name,phone,user.email,order.total,payMethod,order.del,order.del);order.synced=true;}catch(e){}}
+const orders=store.get("orders",[]);orders.unshift(order);store.set("orders",orders);bag=[];store.set("bag",bag);
+$("bagBody").innerHTML=`<div class="msg on"><strong>Encomenda ${order.ref} registada${order.synced?"":" neste aparelho (ligação à loja pendente)"}.</strong><br>
+Pagamento ${esc(order.pay)} pendente de confirmação para ${esc(phone)}. Total: ${fmt(order.total)}.<br>${esc(order.del)}.</div>
+<p class="mt"><button class="btn" onclick="openAccount()">ver na minha conta</button></p>`;$("checkoutBox").innerHTML=""}
+function openAccount(){renderAccount();openSheet("accountSheet")}
+function myOrders(){const local=store.get("orders",[]).filter(o=>user&&(o.email===user.email||o.name===user.name));
+if(!remoteOrders)return local;const refs=new Set(local.map(o=>o.ref));
+return [...local,...remoteOrders.filter(o=>!refs.has(o.order_number)).map(o=>({ref:o.order_number,date:o.created_at?new Date(o.created_at).toLocaleString("pt-PT"):"",total:o.total,pay:o.payment_method||"",status:o.status||"",items:Array.isArray(o.items)?o.items:[]}))];}
+function renderAccount(){
+$("accBtn").textContent=user?user.name.split(" ")[0]:"conta";
+if(!user){$("accountBody").innerHTML=`<h2>a minha conta</h2><p class="sub">Entre ou crie conta para encomendar e acompanhar os pedidos.</p>
+<label>Nome (só para conta nova)</label><input id="auName" autocomplete="name" placeholder="O seu nome">
+<label>E-mail</label><input id="auEmail" type="email" autocomplete="email" placeholder="nome@email.com">
+<label>Palavra-passe</label><input id="auPass" type="password" autocomplete="current-password" placeholder="Mínimo 6 caracteres">
+<div class="row mt"><button class="btn" onclick="auth(true)">criar conta</button><button class="btn ghost" onclick="auth(false)">entrar</button></div>
+<div class="msg" id="auMsg"></div>`;return}
+const orders=myOrders();
+$("accountBody").innerHTML=`<h2>olá, ${esc(user.name.split(" ")[0])}</h2><p class="sub">${esc(user.email)}</p>
+<h3 style="font-size:15px;margin-bottom:12px">as minhas encomendas</h3>
+${orders.length?orders.map(o=>`<div class="order"><strong>${esc(o.ref)}</strong> · ${fmt(o.total)}<br>
+<small>${esc(o.date)} · ${esc(o.pay)} · ${esc(o.status)}</small><br>${o.items.map(i=>`${i.qty} × ${esc(i.name)}`).join(", ")}</div>`).join(""):"<p>Ainda sem encomendas.</p>"}
+<div class="row mt"><button class="btn ghost" onclick="closeAll();openChat()">falar connosco</button>
+<button class="btn" onclick="logout()">sair</button></div>`;
+if(sbLogado()&&remoteOrders===null){sbOrders(user.email).then(r=>{remoteOrders=r||[];if($("accountSheet").classList.contains("on"))renderAccount();}).catch(()=>{remoteOrders=[];});}}
+async function hashPass(t){try{const h=await crypto.subtle.digest("SHA-256",new TextEncoder().encode("frasco09:"+t));return [...new Uint8Array(h)].map(x=>x.toString(16).padStart(2,"0")).join("");}catch(e){return "local";}}
+async function auth(create){const name=$("auName").value.trim(),email=$("auEmail").value.trim().toLowerCase(),pass=$("auPass").value;
+const msg=t=>{const m=$("auMsg");if(m){m.textContent=t;m.classList.add("on");}};
+if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))return msg("Escreva um e-mail válido.");
+if(pass.length<6)return msg("A palavra-passe precisa de pelo menos 6 caracteres.");
+if(create&&name.length<2)return msg("Escreva o seu nome.");
+try{const r=await sbAuth(create,email,pass,name);
+if(!r.session)return msg("Conta criada. Confirme o e-mail e depois use Entrar.");
+user={name:name||localStorage.getItem("frasco09_name")||email.split("@")[0],email};localStorage.setItem("frasco09_name",user.name);
+sbCustomer(user.name,email,"","Maputo");}
+catch(e){const t=String(e.message||e);
+if(/invalid login|invalid credentials/i.test(t))return msg("E-mail ou palavra-passe incorretos. Se ainda não tem conta, use Criar conta.");
+if(/already registered|already exists/i.test(t))return msg("Este e-mail já tem conta. Use Entrar.");
+// Fallback local (rede/RLS/limite de e-mails): conta só neste aparelho, sem palavra-passe em claro.
+const users=store.get("users",[]),h=await hashPass(pass);
+if(create){if(users.find(u=>u.email===email))return msg("Este e-mail já tem conta neste aparelho. Use Entrar.");
+users.push({name,email,hash:h});store.set("users",users);user={name,email,local:true};}
+else{const u=users.find(u=>u.email===email&&u.hash===h);
+if(!u)return msg("Não foi possível entrar agora. Tente outra vez daqui a pouco.");
+user={name:u.name,email:u.email,local:true};}}
+store.set("sessao",user);remoteOrders=null;renderAccount();toast("Bem-vinda ao FRASCO 09.");
+if(pendingCheckout){pendingCheckout=false;setTimeout(openBag,500);}
+else if(pendingChat){pendingChat=false;setTimeout(openChat,500);}}
+function logout(){user=null;remoteOrders=null;sbSair();store.set("sessao",null);renderAccount()}
+renderAccount();
+function chatBubble(text,me){$("chatBox").insertAdjacentHTML("beforeend",`<div class="bubble${me?" me":""}">${esc(text)}</div>`);$("chatBox").scrollTop=1e6;}
+async function openChat(){if(!user){pendingChat=true;toast("Inicie sessão para falar connosco.");openAccount();return}
+openChatPreview();
+$("chatBox").innerHTML=`<div class="bubble">Olá, bem-vinda ao FRASCO 09. Como podemos ajudar?</div>`;
+store.get("chat",[]).filter(m=>m.email===user.email).forEach(m=>chatBubble(m.text,true));
+if(sbLogado()){try{const rows=await sbChatLoad();
+if(rows&&rows.length){$("chatBox").innerHTML=`<div class="bubble">Olá, bem-vinda ao FRASCO 09. Como podemos ajudar?</div>`;
+rows.forEach(r=>{let t=String(r.message||"");if(r.sender==="cliente")t=t.replace(/^[^:]+:\s*/,"");chatBubble(t,r.sender==="cliente");});}}catch(e){}}}
+function openChatPreview(){if(!user){toast('Crie conta ou entre para falar connosco.');openAccount();return}openSheet('contactSheet')}
+async function sendChat(){if(!user){toast('Crie conta ou entre para falar connosco.');openAccount();return}const v=$("chatIn").value.trim();if(!v)return;
+if(!user){pendingChat=true;toast("Inicie sessão para falar connosco.");openAccount();return}
+chatBubble(v,true);$("chatIn").value="";
+let ok=false;if(sbLogado()){try{await sbChatSend(v,user.email);ok=true;}catch(e){}}
+if(!ok){const c=store.get("chat",[]);c.push({email:user.email,text:v,date:Date.now(),synced:false});store.set("chat",c);
+toast("Mensagem guardada neste aparelho; a loja recebe quando a ligação voltar.");}}
+function info(k){const T={privacidade:["privacidade","Guardamos apenas os dados da conta e das encomendas, para entregar os frascos e prestar apoio. Não vendemos dados a terceiros."],
+termos:["termos e trocas","Troca em 14 dias com o frasco fechado e o recibo. Frascos abertos não são trocados por higiene."],
+entrega:["entregas","Levantamento na loja no próprio dia, após confirmação. Entrega em Maputo e Matola em 1 a 2 dias úteis."]};
+$("infoBody").innerHTML=`<h2>${T[k][0]}</h2><p class="sub">${T[k][1]}</p>`;openSheet("infoSheet")}
+function openAdmin(){if(sbLogado()&&localStorage.getItem("frasco09_email")===ADMIN_EMAIL)return renderAdmin();
+$("adminBody").innerHTML=`<h2>área da proprietária</h2><p class="sub">Acesso protegido. Não aparece no menu da loja.</p>
+<label>E-mail</label><input id="adEmail" type="email" autocomplete="email" placeholder="E-mail da proprietária">
+<label>Palavra-passe</label><input id="adPass" type="password" autocomplete="current-password">
+<button class="btn full mt" onclick="adminLogin()">entrar</button><div class="msg" id="adMsg"></div>`;
+openSheet("adminSheet")}
+async function adminLogin(){const email=$("adEmail").value.trim().toLowerCase(),m=$("adMsg");
+const fail=t=>{m.textContent=t;m.classList.add("on");};
+if(email!==ADMIN_EMAIL)return fail("Acesso reservado à proprietária.");
+try{const r=await sbAuth(false,email,$("adPass").value,"");
+if(!r.session)return fail("Acesso recusado.");renderAdmin();}
+catch(e){fail("Acesso recusado. Confirme o e-mail e a palavra-passe.");}}
+async function renderAdmin(){openSheet("adminSheet");
+$("adminBody").innerHTML=`<h2>painel FRASCO 09</h2><p class="sub">A carregar encomendas e chat…</p>`;
+let orders=store.get("orders",[]),chat=[],remote=false;
+try{const d=await sbAdminData();remote=true;chat=d.chat||[];
+const refs=new Set(orders.map(o=>o.ref));
+orders=[...orders,...(d.orders||[]).filter(o=>!refs.has(o.order_number)).map(o=>({ref:o.order_number,date:o.created_at?new Date(o.created_at).toLocaleString("pt-PT"):"",name:o.customer_name,phone:o.phone,del:o.address||"",pay:o.payment_method||"",total:o.total,status:o.status||"",items:Array.isArray(o.items)?o.items:[]}))];
+}catch(e){}
+const clientes=new Set(orders.map(o=>o.email||o.phone||o.name).filter(Boolean)).size;
+$("adminBody").innerHTML=`<h2>painel FRASCO 09</h2><p class="sub">${orders.length} encomenda(s) · ${clientes} cliente(s) · total ${fmt(orders.reduce((s,o)=>s+(+o.total||0),0))}${remote?"":" · ligação à base de dados pendente (dados deste aparelho)"}</p>
+${orders.length?orders.map((o,i)=>`<div class="order"><strong>${esc(o.ref)}</strong> · ${fmt(o.total)} · ${esc(o.pay)}<br>
+<small>${esc(o.date)} · ${esc(o.name)} · ${esc(o.phone)} · ${esc(o.del||"")}</small><br>${o.items.map(x=>`${x.qty} × ${esc(x.name)} (${esc(x.size||"")})`) .join(", ")}
+<br><small>${esc(o.status)}</small> <button class="btn ghost" style="padding:5px 14px" onclick="orderDone('${esc(o.ref)}')">marcar entregue</button></div>`).join(""):"<p>Sem encomendas ainda.</p>"}
+<h3 style="margin:20px 0 10px">chat</h3>
+${chat.length?chat.map(c=>`<div class="order"><small>${esc(c.sender)}</small><br>${esc(c.message)}</div>`).join(""):"<p>Sem mensagens na base de dados.</p>"}
+<button class="btn mt" onclick="sbSair();user=null;renderAccount();closeAll()">sair do painel</button>`;}
+async function orderDone(ref){const o=store.get("orders",[]);const f=o.find(x=>x.ref===ref);
+if(f){f.status="Entregue";store.set("orders",o);}
+try{await sbOrderStatus(ref,"entregue");}catch(e){}
+renderAdmin()}
+if(location.hash==="#admin")openAdmin();
+function openSheet(id){closeAll(true);$(id).classList.add("on");$("scrim").classList.add("on");document.body.style.overflow="hidden"}
+function openDrawer(){$("drawer").classList.add("on");$("scrim").classList.add("on");document.body.style.overflow="hidden"}
+function closeAll(keep){document.querySelectorAll(".sheet,.drawer").forEach(s=>s.classList.remove("on"));
+if(!keep){$("scrim").classList.remove("on");document.body.style.overflow=""}}
+function navTo(sel){closeAll();document.querySelector(sel).scrollIntoView({behavior:"smooth"})}
+let toastT;function toast(t){const el=$("toast");el.textContent=t;el.classList.add("on");clearTimeout(toastT);toastT=setTimeout(()=>el.classList.remove("on"),3200)}
+
+document.querySelectorAll('video').forEach(v=>{const on=()=>{v.classList.add('playing');v.closest('.ph,.banner')?.classList.add('video-on')};
+v.addEventListener('playing',on);v.addEventListener('canplay',()=>v.play().catch(()=>{}));
+new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){v.play().catch(()=>{})}else{v.pause()}}),{threshold:.15}).observe(v)});
+const stagger=()=>document.querySelectorAll('#grid .card,#catGrid .cat').forEach((c,i)=>c.style.animationDelay=(i%8*55)+'ms');
+stagger();new MutationObserver(stagger).observe(document.getElementById('grid'),{childList:true});
+addEventListener("keydown",e=>e.key==="Escape"&&closeAll());
+</script>
+<!-- chat-sem-tapar: chat só após conta; painel não esconde botões do site -->
+<style id="chat-sem-tapar-css">
+.modal.chat-mode,.overlay.chat-mode,#ov.chat-mode{background:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;pointer-events:none!important;align-items:flex-end!important;padding:0 10px 10px!important}
+.modal.chat-mode>.sheet,.overlay.chat-mode>.sheet,#ov.chat-mode>.sheet{pointer-events:auto!important;max-height:min(68svh,620px)!important;width:min(620px,100%)!important}
+.sheet.chat-mode{max-height:min(68svh,620px)!important}
+.sheet.chat-mode.on{top:auto!important;bottom:10px!important;left:50%!important;right:auto!important;transform:translate(-50%,0)!important;width:min(620px,calc(100vw - 20px))!important}
+#scrim.chat-mode,.scrim.chat-mode{background:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;pointer-events:none!important;opacity:0!important}
+</style>
+<script id="chat-sem-tapar-js">
+(function(){
+ var SEL='#chatlog,#chatBox,#chatHist,#chatTxtNav,#chatTexto,#chatForm,#msText';
+ function vis(el){return !!(el&&el.getClientRects().length&&getComputedStyle(el).visibility!=='hidden')}
+ function sync(){
+  var found=null;
+  document.querySelectorAll(SEL).forEach(function(el){
+   if(found||!vis(el))return;
+   var box=el.closest('.modal,.overlay,#ov')||el.closest('.sheet,#sheet,#contactSheet');
+   if(!box)return;
+   if(box.classList.contains('sheet')&&!box.classList.contains('on')&&box.id==='contactSheet')return;
+   found=box;
+  });
+  document.querySelectorAll('.chat-mode').forEach(function(el){if(el!==found&&el.id!=='scrim')el.classList.remove('chat-mode')});
+  var scrim=document.getElementById('scrim');
+  if(found){if(!found.classList.contains('chat-mode'))found.classList.add('chat-mode');if(scrim&&!scrim.classList.contains('chat-mode'))scrim.classList.add('chat-mode');if(document.body.style.overflow)document.body.style.overflow='';}
+  else if(scrim&&scrim.classList.contains('chat-mode'))scrim.classList.remove('chat-mode');
+ }
+ new MutationObserver(sync).observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:['class','style']});
+ document.addEventListener('click',function(){setTimeout(sync,60);setTimeout(sync,450)},true);
+ sync();
+})();
+</script>
+</body></html>
